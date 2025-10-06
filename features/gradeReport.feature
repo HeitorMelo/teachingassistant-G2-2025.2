@@ -23,3 +23,10 @@ Cenário 3: Gerar relatório para uma turma onde nenhuma nota foi lançada
   When eu gero o relatório de desempenho da turma
   Then a tabela de alunos exibe todos os 25 alunos com o valor “-” no campo da nota
   And os indicadores “taxa de aprovação”, “média de notas” e “taxa abaixo da média” exibem o valor “N/D” (Não disponível)
+
+Cenário 4: Gerar relatório de uma turma sem alunos matriculados
+  Given that eu estou logado como professor de login “prof” e senha “123”
+  And a disciplina “Sociologia Avançada” não possui nenhum aluno matriculado
+  When eu tento gerar o relatório de desempenho para essa turma
+  Then o sistema exibe a mensagem: “Não é possível gerar o relatório. Nenhum aluno matriculado nesta turma.”
+  And nenhum gráfico ou tabela de alunos é exibido
