@@ -16,3 +16,10 @@ Cenário 2: Relatório da turma acessível apenas a professores
   When tento acessar a página "Relatório da Turma"
   Then sou redirecionado para uma tela de "Acesso Negado"
   And a tela exibe a mensagem: "Acesso negado"
+
+Cenário 3: Gerar relatório para uma turma onde nenhuma nota foi lançada
+  Given that eu estou logado como professor de login “prof” e senha “123”
+  And a disciplina “Cálculo I” possui 25 alunos matriculados, mas nenhuma nota final foi registrada
+  When eu gero o relatório de desempenho da turma
+  Then a tabela de alunos exibe todos os 25 alunos com o valor “-” no campo da nota
+  And os indicadores “taxa de aprovação”, “média de notas” e “taxa abaixo da média” exibem o valor “N/D” (Não disponível)
