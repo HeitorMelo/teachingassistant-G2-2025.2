@@ -6,6 +6,7 @@ import { AlunoService } from './aluno.service';
 
 @Component({
   selector: 'metas',
+  standalone: false,
   templateUrl: './metas.component.html',
   styleUrls: ['./metas.component.css']
 })
