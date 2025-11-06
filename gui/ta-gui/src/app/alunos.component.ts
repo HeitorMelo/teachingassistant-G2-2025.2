@@ -6,6 +6,7 @@ import { AlunoService } from './aluno.service';
 
 @Component({
   selector: 'app-root',
+  standalone: false,
   templateUrl: './alunos.component.html',
   styleUrls: ['./alunos.component.css']
 })
